@@ -1,4 +1,4 @@
-# John Doe — Portfolio
+# Abdullah — Portfolio
 
 Minimalist developer portfolio built with Flask. Inspired by clean personal-site layouts.
 
