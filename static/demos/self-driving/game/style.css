@@ -1,0 +1,63 @@
+@font-face { font-family: Barlow; font-weight: 500; src: url(assets/fonts/barlow-latin-500-normal.woff2); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(assets/fonts/barlow-latin-600-normal.woff2); }
+
+:root {
+  --ink: #f2f4f3;
+  --dim: #aeb8b6;
+  --panel: rgb(16 22 24 / 0.72);
+  --go: #57c89a;
+  --slow: #f0b349;
+  --stop: #ee5a4c;
+  --state: var(--go);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: #101618; color: var(--ink); font: 500 16px/1.35 Barlow, sans-serif; overflow: hidden; }
+body.headless #hud { display: none; }
+#view { display: block; width: 100vw; height: 100vh; }
+body.headless #view { width: 640px; height: 480px; }
+
+/* One colour carries the state of the car: moving, slowing, stopping. */
+body[data-mode="follow"], body[data-mode="stopping"] { --state: var(--slow); }
+body[data-mode="stopped"], body[data-mode="emergency"], body[data-mode="lost"] { --state: var(--stop); }
+body[data-driver="manual"], body[data-driver="waiting"] { --state: var(--dim); }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud > * { position: absolute; }
+
+#status { left: 24px; top: 20px; max-width: 34ch; padding: 12px 18px; background: var(--panel); border-radius: 10px; }
+#driver { font-size: 22px; font-weight: 600; color: var(--state); }
+#mode { font-size: 17px; }
+#reason { color: var(--dim); }
+#mode:empty, #reason:empty { display: none; }
+
+#inset { right: 24px; top: 20px; width: min(34vw, 480px); background: var(--panel); border-radius: 10px; overflow: hidden; }
+#inset img { display: block; width: 100%; }
+#inset figcaption { padding: 6px 12px; font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; }
+#inset figcaption:empty { display: none; }
+
+#cluster { left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 22px;
+  padding: 12px 24px; background: var(--panel); border-radius: 18px; }
+#speedo { min-width: 3.1ch; font-size: 58px; font-weight: 600; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+#speedo small { display: block; font-size: 14px; font-weight: 500; color: var(--dim); }
+#limit { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 7px solid #c3222a;
+  background: #f4f4f1; color: #151515; font-size: 22px; font-weight: 600; }
+#limit.over { outline: 3px solid var(--slow); outline-offset: 3px; }
+#wheel { width: 62px; fill: none; stroke: var(--ink); stroke-width: 8; }
+#pedals { width: 92px; display: grid; gap: 9px; }
+.bar { height: 7px; border-radius: 4px; background: rgb(255 255 255 / 0.16); overflow: hidden; }
+.bar i { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: var(--go); }
+#brake { background: var(--stop); }
+
+#route { left: 24px; bottom: 30px; width: 190px; padding: 10px 14px; background: var(--panel); border-radius: 10px; }
+#route .bar { margin-top: 6px; }
+#progress { background: var(--ink) !important; }
+
+#help { right: 24px; bottom: 30px; max-width: 250px; padding: 8px 14px; font-size: 14px; line-height: 1.6; color: var(--dim); background: var(--panel); border-radius: 10px; }
+#help span { display: inline-block; margin-right: 10px; }
+kbd { font: inherit; font-weight: 600; color: var(--ink); }
+#banner { left: 50%; top: 38%; transform: translateX(-50%); padding: 14px 26px; font-size: 26px; font-weight: 600;
+  background: var(--panel); border-radius: 12px; }
+
+@media (max-width: 900px) { #help, #route { display: none; } }

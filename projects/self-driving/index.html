@@ -48,8 +48,38 @@
   <header class="detail-header project-header">
     <div class="project-mark large">SD</div>
     <h1>Self Driving</h1>
-    <p class="project-tagline">Self-Driving Perception Stack — Real-Time CV Pipeline</p>
+    <p class="project-tagline">A car that drives itself through a 3D browser game using one camera</p>
   </header>
+
+  
+  
+  <section class="demo" aria-label="Demo">
+    <div class="demo-frame" id="demo-frame" data-src="/static/demos/self-driving/game/index.html?offline&amp;scenario=town">
+      <img src="/static/demos/self-driving/game.jpg" alt="The driving game: a town street seen from the car" width="960" height="540">
+      <button type="button" class="action-btn" id="demo-play">Drive it yourself</button>
+    </div>
+    <p class="demo-note">
+      <strong>W A S D</strong> or arrow keys to drive, <strong>1–4</strong> to change road, <strong>C</strong> for camera, <strong>R</strong> to restart.
+      Needs a keyboard; downloads about 12 MB.
+      <a href="/static/demos/self-driving/game/index.html?offline&amp;scenario=town">Open full screen</a>
+    </p>
+
+    <h2>Watch the networks drive</h2>
+    <video controls muted playsinline preload="none" width="640" height="480" poster="/static/demos/self-driving/autopilot.jpg">
+      <source src="/static/demos/self-driving/autopilot.mp4" type="video/mp4">
+    </video>
+    <p class="demo-note">A recording of the real autopilot. It stops at a stop sign, reads a 30 km/h sign and brakes for a pedestrian. The green area is the lane it found.</p>
+
+    <h2>Run the real autopilot</h2>
+    <p class="demo-note">The networks need Python 3.10+ and Google Chrome, so they run on your computer:</p>
+    <pre class="demo-code"><code>git clone https://github.com/abuba8/sd_perception.git
+cd sd_perception
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python scripts/drive.py --scenario town</code></pre>
+    <p class="demo-note">On a slow computer, add <code>--lockstep</code>. 3D models by Open Source Robotics Foundation, mononofu, Renderpeople, Tidominer and Microsoft, adapted: <a href="https://github.com/abuba8/sd_perception/blob/main/sim/web/assets/CREDITS.md" target="_blank" rel="noopener">credits and licences</a>.</p>
+  </section>
+  
 
   <div class="project-info">
     <div class="info-row">
@@ -59,25 +89,29 @@
     <div class="info-row">
       <span class="info-label">Stack</span>
       <span class="stack">
-        <span class="tag">PyTorch</span><span class="tag">YOLO</span><span class="tag">MiDaS</span><span class="tag">ONNX</span><span class="tag">ByteTrack/DeepSORT</span>
+        <span class="tag">PyTorch</span><span class="tag">YOLO11</span><span class="tag">ResNet-18</span><span class="tag">OpenCV</span><span class="tag">Three.js</span><span class="tag">WebSockets</span>
       </span>
     </div>
     <div class="info-row">
       <span class="info-label">Source</span>
-      <a href="https://github.com/abuba8" class="external-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+      <a href="https://github.com/abuba8/sd_perception" class="external-link" target="_blank" rel="noopener">View on GitHub ↗</a>
     </div>
   </div>
 
   <div class="prose">
     
-      <p>Unified perception pipeline combining YOLOv8 object detection, YOLOv8-seg/ENet lane segmentation (fine-tuned on CULane), MiDaS monocular depth estimation, and traffic sign classification. </p>
+      <p>A small self-driving stack that works from a single camera. Four neural networks, fine-tuned on real photographs, find the lane, road users, traffic signs and traffic lights. A controller turns what they see, plus a speedometer, into steering, gas and brake.</p>
     
-      <p>Per-frame JSON output (objects, lanes, depth map) for downstream planning/control; ONNX export for efficient inference; ByteTrack/DeepSORT multi-object tracking. </p>
+      <p>The networks never trained on images from the game, so driving it tests whether they carry over from real roads. In 8 evaluation runs across 4 roads, the car finished every route with no collisions and no stop signs or red lights run.</p>
+    
+      <p>On held-out real images: lane-marking F1 of 0.912 (comma10k), 98.7% accuracy reading traffic signs (GTSRB), and road-user detection AP50 of 0.447 on KITTI, up from 0.343 for stock YOLO11n.</p>
+    
+      <p>It is a learning project with clear limits: one lane, flat roads, no turns at junctions, and it misses many distant pedestrians.</p>
     
   </div>
 
   <div class="detail-actions">
-    <a href="https://github.com/abuba8" class="action-btn" target="_blank" rel="noopener">
+    <a href="https://github.com/abuba8/sd_perception" class="action-btn" target="_blank" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
       Open repository
     </a>

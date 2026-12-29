@@ -10,6 +10,36 @@
     <p class="project-tagline">{{ project.blurb }}</p>
   </header>
 
+  {% if project.demo %}
+  {% set files = project.demo.folder %}
+  <section class="demo" aria-label="Demo">
+    <div class="demo-frame" id="demo-frame" data-src="{{ url_for('static', filename=files ~ '/game/index.html') }}?offline&amp;scenario=town">
+      <img src="{{ url_for('static', filename=files ~ '/game.jpg') }}" alt="The driving game: a town street seen from the car" width="960" height="540">
+      <button type="button" class="action-btn" id="demo-play">Drive it yourself</button>
+    </div>
+    <p class="demo-note">
+      <strong>W A S D</strong> or arrow keys to drive, <strong>1–4</strong> to change road, <strong>C</strong> for camera, <strong>R</strong> to restart.
+      Needs a keyboard; downloads about 12 MB.
+      <a href="{{ url_for('static', filename=files ~ '/game/index.html') }}?offline&amp;scenario=town">Open full screen</a>
+    </p>
+
+    <h2>Watch the networks drive</h2>
+    <video controls muted playsinline preload="none" width="640" height="480" poster="{{ url_for('static', filename=files ~ '/autopilot.jpg') }}">
+      <source src="{{ url_for('static', filename=files ~ '/autopilot.mp4') }}" type="video/mp4">
+    </video>
+    <p class="demo-note">A recording of the real autopilot. It stops at a stop sign, reads a 30 km/h sign and brakes for a pedestrian. The green area is the lane it found.</p>
+
+    <h2>Run the real autopilot</h2>
+    <p class="demo-note">The networks need Python 3.10+ and Google Chrome, so they run on your computer:</p>
+    <pre class="demo-code"><code>git clone {{ project.github }}.git
+cd sd_perception
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python scripts/drive.py --scenario town</code></pre>
+    <p class="demo-note">On a slow computer, add <code>--lockstep</code>. 3D models by Open Source Robotics Foundation, mononofu, Renderpeople, Tidominer and Microsoft, adapted: <a href="{{ project.github }}/blob/main/sim/web/assets/CREDITS.md" target="_blank" rel="noopener">credits and licences</a>.</p>
+  </section>
+  {% endif %}
+
   <div class="project-info">
     <div class="info-row">
       <span class="info-label">Year</span>

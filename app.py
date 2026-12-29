@@ -72,7 +72,7 @@ PUBLICATIONS = [
         "slug": "smart-vision-glasses",
         "title": "Safety-Prioritised Multimodal Navigation for Edge Smart Glasses with Constrained On-Device Language Models",
         "venue": "International Digital Public Health Conference, 2nd International Workshop on Architecture-Based IoT and Artificial Intelligence",
-        "authors": "Sefki Kolozali, Abdullah Ahmad, Alireza Kalantarhormozi, Ali Radwan, Ahmed J.O. Ahmed, Soran Ghaderi, Mustafa Mustafa, Vishwanathan Mohan, Klaus McDonald-Maier",
+        "authors": "Sefki Kolozali, Alireza Kalantarhormozi, Abdullah Ahmad, Ali Radwan, Ahmed J.O. Ahmed, Soran Ghaderi, Mustafa Mustafa, Vishwanathan Mohan, Klaus McDonald-Maier",
         "year": "2026",
         "abstract": """
         AI-enabled assistive navigation for visually impaired
@@ -109,14 +109,22 @@ PROJECTS = [
         "slug": "self-driving",
         "name": "Self Driving",
         "initials": "SD",
-        "blurb": "Self-Driving Perception Stack — Real-Time CV Pipeline",
+        "blurb": "A car that drives itself through a 3D browser game using one camera",
         "year": "2025",
-        "stack": ["PyTorch", "YOLO", "MiDaS", "ONNX", "ByteTrack/DeepSORT"],
-        "github": "https://github.com/abuba8",
+        "stack": ["PyTorch", "YOLO11", "ResNet-18", "OpenCV", "Three.js", "WebSockets"],
+        "github": "https://github.com/abuba8/sd_perception",
         "description": [
-            "Unified perception pipeline combining YOLOv8 object detection, YOLOv8-seg/ENet lane segmentation (fine-tuned on CULane), MiDaS monocular depth estimation, and traffic sign classification. ",
-            "Per-frame JSON output (objects, lanes, depth map) for downstream planning/control; ONNX export for efficient inference; ByteTrack/DeepSORT multi-object tracking. ",
+            "A small self-driving stack that works from a single camera. Four neural networks, fine-tuned on real photographs, find the lane, road users, traffic signs and traffic lights. A controller turns what they see, plus a speedometer, into steering, gas and brake.",
+            "The networks never trained on images from the game, so driving it tests whether they carry over from real roads. In 8 evaluation runs across 4 roads, the car finished every route with no collisions and no stop signs or red lights run.",
+            "On held-out real images: lane-marking F1 of 0.912 (comma10k), 98.7% accuracy reading traffic signs (GTSRB), and road-user detection AP50 of 0.447 on KITTI, up from 0.343 for stock YOLO11n.",
+            "It is a learning project with clear limits: one lane, flat roads, no turns at junctions, and it misses many distant pedestrians.",
         ],
+        "demo": {
+            "folder": "demos/self-driving",
+            # Used instead of the project page when this site runs on localhost
+            # and sd_perception's scripts/serve_demo.py is running.
+            "local_url": "http://127.0.0.1:8765/",
+        },
     },
     {
         "slug": "long-vid-qa",
