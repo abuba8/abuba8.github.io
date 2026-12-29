@@ -664,11 +664,11 @@ body {
   .research-paragraph { font-size: 14.5px; }
 }
 
-/* The whole project card is a link; the GitHub button stays on top of it */
+/* The whole project card is a link; the GitHub and arrow buttons stay on top of it */
 .project-card { position: relative; }
 .project-link { text-decoration: none; }
 .project-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.project-card .github-link { position: relative; z-index: 1; }
+.project-card .github-link, .project-card .project-arrow { position: relative; z-index: 1; }
 
 /* Project demo */
 .demo { margin-bottom: 32px; }

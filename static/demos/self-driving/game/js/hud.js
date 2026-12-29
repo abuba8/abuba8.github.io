@@ -12,7 +12,7 @@ export class Hud {
     this.overlayUrl = null;
   }
 
-  update({ world, command, driver }) {
+  update({ world, command, driver, note = "", button = "" }) {
     const kmh = world.vehicle.speed * 3.6;
     const truth = world.truth();
     $("speed").textContent = Math.round(kmh);
@@ -23,6 +23,9 @@ export class Hud {
     document.body.dataset.mode = driver === "auto" ? command.mode ?? "" : "";
     $("mode").textContent = driver === "auto" ? MODE_TEXT[command.mode] ?? command.mode ?? "" : "";
     $("reason").textContent = driver === "auto" ? command.reason ?? "" : "";
+    $("note").textContent = note;
+    $("switch").textContent = button;
+    $("switch").hidden = !button;
     // The wheel turns about 15 times as far as the road wheels.
     $("wheel").style.transform = `rotate(${(-world.vehicle.steerAngle * 15 * 180) / Math.PI / 2}deg)`;
     $("throttle").style.transform = `scaleX(${command.throttle ?? 0})`;
@@ -35,6 +38,10 @@ export class Hud {
   banner(text) {
     $("banner").textContent = text;
     $("banner").hidden = !text;
+  }
+
+  hideOverlay() {
+    $("inset").hidden = true;
   }
 
   /** Show the annotated perception picture that Python sent. */

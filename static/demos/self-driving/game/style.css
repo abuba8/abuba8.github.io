@@ -29,8 +29,12 @@ body[data-driver="manual"], body[data-driver="waiting"] { --state: var(--dim); }
 #status { left: 24px; top: 20px; max-width: 34ch; padding: 12px 18px; background: var(--panel); border-radius: 10px; }
 #driver { font-size: 22px; font-weight: 600; color: var(--state); }
 #mode { font-size: 17px; }
-#reason { color: var(--dim); }
-#mode:empty, #reason:empty { display: none; }
+#reason, #note { color: var(--dim); }
+#switch { margin-top: 10px; padding: 8px 14px; border: 0; border-radius: 8px; background: var(--go); color: #10201a;
+  font: 600 16px/1.2 Barlow, sans-serif; cursor: pointer; pointer-events: auto; }
+#switch:hover { filter: brightness(1.12); }
+body[data-driver="auto"] #switch { background: var(--ink); }
+#mode:empty, #reason:empty, #note:empty { display: none; }
 
 #inset { right: 24px; top: 20px; width: min(34vw, 480px); background: var(--panel); border-radius: 10px; overflow: hidden; }
 #inset img { display: block; width: 100%; }

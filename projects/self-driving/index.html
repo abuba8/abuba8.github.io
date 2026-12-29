@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/css/styles.css">
+<link rel="stylesheet" href="/static/css/styles.css?v=ab8687f9">
 <script>
   (function () {
     var stored = localStorage.getItem('theme');
@@ -55,23 +55,25 @@
   
   <section class="demo" aria-label="Demo">
     <div class="demo-frame" id="demo-frame" data-src="/static/demos/self-driving/game/index.html?offline&amp;scenario=town">
-      <img src="/static/demos/self-driving/game.jpg" alt="The driving game: a town street seen from the car" width="960" height="540">
+      <img src="/static/demos/self-driving/game.jpg" alt="The driving game with the autopilot on: an inset shows the lane and pedestrian it found" width="960" height="540">
       <button type="button" class="action-btn" id="demo-play">Drive it yourself</button>
     </div>
     <p class="demo-note">
-      <strong>W A S D</strong> or arrow keys to drive, <strong>1–4</strong> to change road, <strong>C</strong> for camera, <strong>R</strong> to restart.
-      Needs a keyboard; downloads about 12 MB.
+      Drive with <strong>W A S D</strong> or the arrow keys, then press <strong>M</strong> or click <strong>Switch to autopilot</strong> to let the networks take over. Do it again to take back the wheel.
+      Off the road or on the wrong side, it tells you where to steer before it takes over.
+      <strong>1–4</strong> change road, <strong>C</strong> camera, <strong>R</strong> restart.
       <a href="/static/demos/self-driving/game/index.html?offline&amp;scenario=town">Open full screen</a>
     </p>
+    <p class="demo-note">The real networks run in your browser, on your own graphics card. Needs a keyboard and about 65 MB of downloads; without WebGPU the autopilot runs in slow motion.</p>
 
-    <h2>Watch the networks drive</h2>
+    <h2>Or watch a recording</h2>
     <video controls muted playsinline preload="none" width="640" height="480" poster="/static/demos/self-driving/autopilot.jpg">
       <source src="/static/demos/self-driving/autopilot.mp4" type="video/mp4">
     </video>
-    <p class="demo-note">A recording of the real autopilot. It stops at a stop sign, reads a 30 km/h sign and brakes for a pedestrian. The green area is the lane it found.</p>
+    <p class="demo-note">The autopilot stops at a stop sign, reads a 30 km/h sign and brakes for a pedestrian. The green area is the lane it found.</p>
 
-    <h2>Run the real autopilot</h2>
-    <p class="demo-note">The networks need Python 3.10+ and Google Chrome, so they run on your computer:</p>
+    <h2>Run it from source</h2>
+    <p class="demo-note">With Python 3.10+ and Google Chrome:</p>
     <pre class="demo-code"><code>git clone https://github.com/abuba8/sd_perception.git
 cd sd_perception
 python3 -m venv .venv && source .venv/bin/activate
@@ -140,6 +142,6 @@ python scripts/drive.py --scenario town</code></pre>
   </div>
 </footer>
 
-<script src="/static/js/main.js"></script>
+<script src="/static/js/main.js?v=95b48d68"></script>
 </body>
 </html>

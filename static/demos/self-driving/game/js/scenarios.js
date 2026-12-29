@@ -58,7 +58,7 @@ export const SCENARIOS = {
     },
     verge: { width: 1.5, left: 33.8, right: -4.6 },
     // Already valid at the start; repeated, because a sign can be missed.
-    limits: [{ s: 70, kmh: 80 }, { s: 700, kmh: 80 }, { s: 1300, kmh: 80 }],
+    limits: [{ s: 70, kmh: 80 }, { s: 250, kmh: 80 }, { s: 450, kmh: 80 }, { s: 700, kmh: 80 }, { s: 1300, kmh: 80 }],
     guardRails: [-5.6, 14.6],
     scenery: { trees: 1.0, treeNear: 9, treeFar: 60, poles: false },
     traffic: [
@@ -93,7 +93,8 @@ export const SCENARIOS = {
       kerbs: { right: -2.2, left: 5.7, pavement: 4.4 },
     },
     verge: null,
-    limits: [{ s: 25, kmh: 50 }, { s: 300, kmh: 30 }],
+    // Repeated for an autopilot that was not watching yet at the first one.
+    limits: [{ s: 25, kmh: 50 }, { s: 150, kmh: 50 }, { s: 300, kmh: 30 }, { s: 480, kmh: 30 }],
     junctions: [
       { s: 250, kind: "stop_sign", width: 7 },
       { s: 560, kind: "light", width: 8, green: 11, yellow: 3, red: 9, phase: 2 },

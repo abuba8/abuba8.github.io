@@ -1,4 +1,7 @@
-from flask import Flask, render_template, request, jsonify, abort
+import hashlib
+import os
+
+from flask import Flask, render_template, request, jsonify, abort, url_for
 
 app = Flask(__name__)
 
@@ -149,6 +152,14 @@ CONTACT = {
     "linkedin": "https://linkedin.com/in/abuba8",
     # "scholar": "https://scholar.google.com",
 }
+
+
+@app.template_global()
+def asset(filename):
+    """URL of a static file that changes with its content, so browsers never reuse a stale copy."""
+    with open(os.path.join(app.static_folder, filename), "rb") as f:
+        version = hashlib.sha1(f.read()).hexdigest()[:8]
+    return url_for("static", filename=filename, v=version)
 
 
 def find(items, slug):
